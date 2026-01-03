@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin CCTV - Smart Curriculum System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Smart Curriculum System</h1>
+            <div class="nav-links">
+                <a href="/admin/cctv" class="nav-link active">Admin CCTV</a>
+                <a href="/faculty" class="nav-link">Faculty Portal</a>
+                <a href="/student" class="nav-link">Student Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Admin CCTV Panel</h2>
+            <p class="note">In production, this will connect to real CCTV + AI face recognition. For this prototype we simulate detection.</p>
+        </div>
+
+        <div class="cctv-section">
+            <div class="cctv-preview">
+                <h3>CCTV Preview</h3>
+                <div class="video-container">
+                    <img src="{{ url_for('video_feed') }}" alt="CCTV Feed" id="cctv-feed">
+                </div>
+                <button id="simulate-btn" class="btn btn-primary">Simulate Face Detection</button>
+                <div id="simulate-status" class="status-message"></div>
+            </div>
+
+            <div class="attendance-panel">
+                <h3>Today's Present Students</h3>
+                <div class="count-badge">
+                    <span id="attendance-count">0</span> students present today
+                </div>
+                <div class="table-container">
+                    <table id="attendance-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll No</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
+

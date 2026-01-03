@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Portal - Smart Curriculum System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Smart Curriculum System</h1>
+            <div class="nav-links">
+                <a href="/admin/cctv" class="nav-link">Admin CCTV</a>
+                <a href="/faculty" class="nav-link active">Faculty Portal</a>
+                <a href="/student" class="nav-link">Student Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h2>Faculty Portal</h2>
+            <p>Manage curriculum and student activities</p>
+        </div>
+
+        <div class="faculty-sections">
+            <div class="section-card">
+                <h3>Curriculum Management</h3>
+                
+                <div class="form-group">
+                    <h4>Add New Topic</h4>
+                    <input type="text" id="subject-input" placeholder="Subject" class="input-field">
+                    <input type="text" id="topic-input" placeholder="Topic" class="input-field">
+                    <button id="add-topic-btn" class="btn btn-primary">Add Topic</button>
+                </div>
+
+                <div class="curriculum-list">
+                    <h4>Curriculum Topics</h4>
+                    <div id="curriculum-container">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Add Student Activity</h3>
+                <div class="form-group">
+                    <select id="student-select" class="input-field">
+                        <option value="">Select Student</option>
+                    </select>
+                    <input type="text" id="activity-event" placeholder="Activity/Event Name" class="input-field">
+                    <input type="date" id="activity-date" class="input-field">
+                    <button id="add-activity-btn" class="btn btn-primary">Add Activity</button>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3>Attendance View (Read-only)</h3>
+                <div class="table-container">
+                    <table id="attendance-table" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Roll No</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendance-tbody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="{{ url_for('static', filename='js/faculty.js') }}"></script>
+</body>
+</html>
+
