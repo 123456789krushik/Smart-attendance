@@ -10,8 +10,8 @@ import time
 app = Flask(__name__)
 
 # Supabase configuration
-SUPABASE_URL = os.getenv('SUPABASE_URL','https://mcibplfhupxgzldnmpwc.supabase.co')
-SUPABASE_KEY = os.getenv('SUPABASE_KEY','yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jaWJwbGZodXB4Z3psZG5tcHdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjczNjI4NzgsImV4cCI6MjA4MjkzODg3OH0.ewCWOkRdjNF5e4ZQZF8q5b0d9CBo9IE0zn8zjd7wX9E')
+SUPABASE_URL = os.getenv('SUPABASE_URL','')
+SUPABASE_KEY = os.getenv('SUPABASE_KEY','')
 
 # Initialize Supabase client
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY) if SUPABASE_URL != 'YOUR_SUPABASE_URL' else None
